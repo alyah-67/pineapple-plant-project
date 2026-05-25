@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application of Derivatives in Pineapple Plant Growth Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #0b1528, #030712);
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+        }
+        /* Custom styled scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen antialiased selection:bg-blue-500 selection:text-white">
+
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800 px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/30 shadow-inner">
+                <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold bg-gradient-to-r from-blue-400 via-indigo-300 to-emerald-400 bg-clip-text text-transparent">
+                    Agro-Biomath Analytics Dashboard
+                </h1>
+                <p class="text-xs text-slate-400 font-medium tracking-wide">MALAYSIAN PINEAPPLE GROWTH LOGISTICS (MD2)</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3 text-xs bg-slate-900/60 px-4 py-2 rounded-lg border border-slate-800">
+            <span class="flex h-2 w-2 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="text-slate-400 font-mono">Status: Reference Model Functional</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-8">
+        
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 glass-panel p-6 md:p-8 rounded-2xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold mb-4">
+                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Undergraduate AgroProduct Technology Study Case
+                    </div>
+                    <h2 class="text-2xl md:text-3.5xl font-extrabold tracking-tight leading-tight mb-4">
+                        Application of Derivatives in <br class="hidden md:inline"/>
+                        <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Pineapple Plant Growth Analysis</span>
+                    </h2>
+                    <p class="text-slate-400 leading-relaxed max-w-2xl text-sm md:text-base">
+                        In Malaysian commercial agro-management, predicting the vegetative phase of <strong>Ananas comosus (MD2 hybrid)</strong> is crucial for optimization. This model employs calculus to trace plant height growth profiles and isolate structural inflection thresholds over an 18-month cycle, allowing precise forecasting for chemical induction treatments.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-slate-800/60 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+                    <div>
+                        <span class="text-slate-500 block mb-0.5">Primary Target Cultivar</span>
+                        <span class="text-slate-300 font-semibold flex items-center gap-1"><i data-lucide="leaf" class="w-3 h-3 text-emerald-400"></i> MD2 Premium Pineapple</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block mb-0.5">Validated Reference Standard</span>
+                        <span class="text-slate-300 font-semibold flex items-center gap-1"><i data-lucide="building-2" class="w-3 h-3 text-blue-400"></i> MARDI / Jabatan Pertanian</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="text-slate-500 block mb-0.5">Core Mathematical Engine</span>
+                        <span class="text-indigo-400 font-mono font-semibold">1st & 2nd Order Derivatives</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl border-l-4 border-l-blue-500 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-400 tracking-wider uppercase mb-4 flex items-center gap-2">
+                        <i data-lucide="binary" class="w-4 h-4 text-blue-400"></i> Modeling Formulas
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                            <span class="text-xs text-blue-400 font-semibold block mb-2">1. Sigmoid Height Growth Curve $f(x)$</span>
+                            <div class="text-center font-mono py-2 text-base md:text-lg text-slate-200 tracking-wide">
+                                $$f(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
+                            </div>
+                        </div>
+                        <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                            <span class="text-xs text-emerald-400 font-semibold block mb-2">2. Growth Rate Function $f'(x)$ (First Derivative)</span>
+                            <div class="text-center font-mono py-2 text-base md:text-lg text-slate-200 tracking-wide">
+                                $$f'(x) = \frac{L \cdot k \cdot e^{-k(x - x_0)}}{(1 + e^{-k(x - x_0)})^2}$$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 bg-slate-900/40 p-3 rounded-lg border border-slate-800 text-[11px] text-slate-400 leading-normal">
+                    <strong>Parameter Definitions:</strong> <br/>
+                    $L$ = Max Height Potential (cm) | $k$ = Growth Logistic Coefficient | $x_0$ = Midpoint Inflection Point (Months)
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between lg:col-span-1 gap-6">
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-300 tracking-wider uppercase mb-5 flex items-center gap-2">
+                        <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i> Environmental Scales
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-blue-400"></i> Max Height ($L$)
+                                </label>
+                                <span id="val-L" class="text-xs font-mono font-bold bg-blue-950 text-blue-400 px-2 py-0.5 rounded border border-blue-800/50">100 cm</span>
+                            </div>
+                            <input type="range" id="input-L" min="80" max="130" value="100" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <span class="text-[10px] text-slate-500 mt-1 block">Altered by soil nitrogen levels & irrigation management.</span>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i> Growth Factor ($k$)
+                                </label>
+                                <span id="val-k" class="text-xs font-mono font-bold bg-amber-950 text-amber-400 px-2 py-0.5 rounded border border-amber-800/50">0.35</span>
+                            </div>
+                            <input type="range" id="input-k" min="0.2" max="0.6" step="0.05" value="0.35" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                            <span class="text-[10px] text-slate-500 mt-1 block">Varies based on average ambient temperature & solar radiation.</span>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-400"></i> Inflection Offset ($x_0$)
+                                </label>
+                                <span id="val-x0" class="text-xs font-mono font-bold bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-800/50">8.0 Mon</span>
+                            </div>
+                            <input type="range" id="input-x0" min="6" max="10" step="0.5" value="8" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                            <span class="text-[10px] text-slate-500 mt-1 block">Shifts based on fertilizer optimization or genetic variations.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-800 space-y-3">
+                    <span class="text-[11px] font-bold text-slate-400 tracking-wider uppercase block">Critical Derivatives Analysis</span>
+                    <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800/60 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></div>
+                            <span class="text-xs text-slate-400">Max Growth Rate ($f''(x)=0$)</span>
+                        </div>
+                        <span id="metric-max-rate" class="text-xs font-mono font-bold text-indigo-400">8.75 cm/month</span>
+                    </div>
+                    <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800/60 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                            <span class="text-xs text-slate-400">Peak Inflection Point</span>
+                        </div>
+                        <span id="metric-inflection" class="text-xs font-mono font-bold text-emerald-400">Month 8.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-panel p-4 md:p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-blue-500"></div> Cumulative Height: $f(x)$
+                            </h4>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono">Y: Height (cm)</span>
+                        </div>
+                        <div class="h-64 relative">
+                            <canvas id="heightChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-4 md:p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-emerald-500"></div> Instantaneous Velocity: $f'(x)$
+                            </h4>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono">Y: Growth Speed (cm/mo)</span>
+                        </div>
+                        <div class="h-64 relative">
+                            <canvas id="rateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="click-feedback-box" class="glass-panel p-5 rounded-2xl border border-dashed border-slate-700/60 bg-slate-900/20 transition-all duration-300">
+                    <div id="feedback-placeholder" class="flex flex-col items-center justify-center py-6 text-slate-500 text-center">
+                        <i data-lucide="mouse-pointer-click" class="w-8 h-8 mb-2 text-slate-600 animate-bounce"></i>
+                        <p class="text-xs font-medium">Click on any plot marker along the curves above to calculate its derivative and access the agronomic insight report.</p>
+                    </div>
+                    <div id="feedback-content" class="hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono font-bold text-xs rounded-lg">
+                                    Time Coordinate: Month <span id="report-month">0.0</span>
+                                </div>
+                                <div class="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono font-bold text-xs rounded-lg">
+                                    Current Plant Height: <span id="report-height">0.0</span> cm
+                                </div>
+                            </div>
+                            <div class="text-xs font-mono text-slate-400">
+                                Global Growth Rate ($f'(x)$): <span id="report-derivative" class="text-amber-400 font-bold">0.00</span> cm/month
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                                <i data-lucide="microscope" class="w-3.5 h-3.5 text-indigo-400"></i> Field Interpretation (Layman Explanation)
+                            </h5>
+                            <p id="report-interpretation" class="text-xs md:text-sm text-slate-300 leading-relaxed font-normal">
+                                --
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <h3 class="text-xl font-bold tracking-tight text-slate-200 flex items-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 text-blue-500"></i> Core Presentation Modules
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-4">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-200 mb-2">Understanding the First Derivative ($f'(x)$)</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            In pineapple biology, checking structural size changes alone leaves out crucial details. The first derivative, $f'(x)$, determines the <strong>instantaneous growth speed</strong> (cm/month). Instead of just tracking height, it reveals exactly how fast the plant is growing at any specific moment.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800/50 text-[11px] text-slate-500 font-mono flex justify-between">
+                        <span>Application: Growth Velocity</span>
+                        <span class="text-blue-400">Calculus Core</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4">
+                            <i data-lucide="git-commit" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-200 mb-2">The Inflection Point & Hormone Timing</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            The inflection point is where the second derivative equals zero ($f''(x) = 0$). This marks the exact transition where growth shifts from accelerating to decelerating. For MD2 pineapples, this identifies peak metabolic activity, making it the ideal window for hormone application to induce flowering.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800/50 text-[11px] text-slate-500 font-mono flex justify-between">
+                        <span>Application: Hormone Induction</span>
+                        <span class="text-emerald-400">$f''(x) = 0$ Point</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4">
+                            <i data-lucide="timer" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-200 mb-2">Harvesting Optimization Window</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            As the growth curve levels off near the maximum carrying capacity ($L$), the growth rate ($f'(x)$) drops close to zero. This mathematical slowdown indicates that the plant has finished its vegetative phase and redirected its energy to fruit development and sugar accumulation.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800/50 text-[11px] text-slate-500 font-mono flex justify-between">
+                        <span>Application: Maturity Analytics</span>
+                        <span class="text-amber-400">$f'(x) \rightarrow 0$ Target</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="glass-panel p-6 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <i data-lucide="database" class="w-4 h-4 text-slate-600"></i>
+                <span>Biological Baseline references derived from online data platforms of <strong>MARDI</strong> (Malaysian Agricultural Research and Development Institute) and the <strong>DOA / Jabatan Pertanian Malaysia</strong> agronomic handbooks.</span>
+            </div>
+            <div class="font-mono text-slate-600 shrink-0 text-center md:text-right">
+                Designed for Agro-Technology Portfolio | GitHub Pages Ready
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // DOM Elements Initialization
+        const sliderL = document.getElementById('input-L');
+        const sliderK = document.getElementById('input-k');
+        const sliderX0 = document.getElementById('input-x0');
+
+        const valL = document.getElementById('val-L');
+        const valK = document.getElementById('val-k');
+        const valX0 = document.getElementById('val-x0');
+
+        const metricMaxRate = document.getElementById('metric-max-rate');
+        const metricInflection = document.getElementById('metric-inflection');
+
+        const feedbackBox = document.getElementById('click-feedback-box');
+        const fbPlaceholder = document.getElementById('feedback-placeholder');
+        const fbContent = document.getElementById('feedback-content');
+        const repMonth = document.getElementById('report-month');
+        const repHeight = document.getElementById('report-height');
+        const repDeriv = document.getElementById('report-derivative');
+        const repInterp = document.getElementById('report-interpretation');
+
+        // Global Chart instances
+        let heightChartInstance = null;
+        let rateChartInstance = null;
+
+        // Base Logistic Function Equations
+        function calculateLogisticHeight(x, L, k, x0) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        function calculateLogisticRate(x, L, k, x0) {
+            const expTerm = Math.exp(-k * (x - x0));
+            return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // Generate contextual analysis descriptions based on time coordinates and rates
+        function getLaymanExplanation(month, rate, inflectionPoint, maxHeight) {
+            month = parseFloat(month);
+            inflectionPoint = parseFloat(inflectionPoint);
+            
+            if (month < inflectionPoint - 2) {
+                return `<strong>Early Growth Phase (Lag Phase):</strong> The pineapple plant is currently building its root system in the soil. The growth rate ($f'(x) = ${rate.toFixed(2)}$ cm/month) is low, indicating a slow but stable initial emergence window. Focus on maintaining consistent soil moisture.`;
+            } else if (Math.abs(month - inflectionPoint) <= 1) {
+                return `<strong>Peak Acceleration (Inflection Point Threshold):</strong> The plant is growing at its maximum possible speed ($f'(x) = ${rate.toFixed(2)}$ cm/month). This inflection point indicates high metabolic activity. In Malaysian plantations, this is the ideal window to apply structural nitrogen fertilizers.`;
+            } else if (month > inflectionPoint + 1 && month < 14) {
+                return `<strong>Deceleration Phase:</strong> Although the plant is still gaining height, the growth rate is slowing down ($f'(x) = ${rate.toFixed(2)}$ cm/month). The plant is shifting its resources away from structural elongation to prepare for flowering.`;
+            } else {
+                return `<strong>Maturity Plateau (Vegetative Cessation):</strong> The growth rate has dropped significantly ($f'(x) = ${rate.toFixed(2)}$ cm/month), and the plant is approaching its maximum height ($L$). This indicates the vegetative phase is complete, and the crop is ready for commercial flower forcing or harvesting treatments.`;
+            }
+        }
+
+        // Core Data Generation Loop
+        function generateDataSets() {
+            const L = parseFloat(sliderL.value);
+            const k = parseFloat(sliderK.value);
+            const x0 = parseFloat(sliderX0.value);
+
+            const labels = [];
+            const heightData = [];
+            const rateData = [];
+
+            // Compute data coordinates across an 18-month timeline cycle
+            for (let x = 0; x <= 18; x += 0.5) {
+                labels.push(x.toFixed(1));
+                heightData.push(calculateLogisticHeight(x, L, k, x0));
+                rateData.push(calculateLogisticRate(x, L, k, x0));
+            }
+
+            return { labels, heightData, rateData, L, k, x0 };
+        }
+
+        // Handle graph point selection updates
+        function triggerPointClickReflection(monthLabel, currentHeight, currentRate) {
+            fbPlaceholder.classList.add('hidden');
+            fbContent.classList.remove('hidden');
+            feedbackBox.classList.remove('border-slate-700/60', 'bg-slate-900/20');
+            feedbackBox.classList.add('border-blue-500/40', 'bg-blue-950/10');
+
+            repMonth.innerText = monthLabel;
+            repHeight.innerText = parseFloat(currentHeight).toFixed(1);
+            repDeriv.innerText = parseFloat(currentRate).toFixed(3);
+            
+            repInterp.innerHTML = getLaymanExplanation(monthLabel, currentRate, sliderX0.value, sliderL.value);
+        }
+
+        // Initialize or refresh Chart configurations
+        function updateVisualDashboards() {
+            const dataPackage = generateDataSets();
+
+            // Update UI status widgets
+            valL.innerText = `${dataPackage.L} cm`;
+            valK.innerText = dataPackage.k.toFixed(2);
+            valX0.innerText = `${dataPackage.x0.toFixed(1)} Mon`;
+
+            const maxSpeed = (dataPackage.L * dataPackage.k) / 4;
+            metricMaxRate.innerText = `${maxSpeed.toFixed(2)} cm/mo`;
+            metricInflection.innerText = `Month ${dataPackage.x0.toFixed(1)}`;
+
+            const sharedChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255,255,255,0.03)' },
+                        ticks: { color: '#94a3b8', font: { size: 10 } }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255,255,255,0.03)' },
+                        ticks: { color: '#94a3b8', font: { size: 10 } }
+                    }
+                },
+                elements: {
+                    point: {
+                        radius: 2,
+                        hoverRadius: 6,
+                        hitRadius: 16,
+                        backgroundColor: '#60a5fa'
+                    }
+                },
+                interaction: { mode: 'index', intersect: false }
+            };
+
+            // Setup Cumulative Height Chart
+            if (!heightChartInstance) {
+                const ctxH = document.getElementById('heightChart').getContext('2d');
+                heightChartInstance = new Chart(ctxH, {
+                    type: 'line',
+                    data: {
+                        labels: dataPackage.labels,
+                        datasets: [{
+                            data: dataPackage.heightData,
+                            borderColor: '#3b82f6',
+                            borderWidth: 2.5,
+                            fill: false,
+                            tension: 0.2
+                        }]
+                    },
+                    options: {
+                        ...sharedChartOptions,
+                        onClick: (e, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const m = dataPackage.labels[index];
+                                const h = dataPackage.heightData[index];
+                                const r = dataPackage.rateData[index];
+                                triggerPointClickReflection(m, h, r);
+                                
+                                // Sync selection marker highlight to adjacent chart
+                                rateChartInstance.setActiveElements([{ datasetIndex: 0, index: index }]);
+                                rateChartInstance.update();
+                            }
+                        }
+                    }
+                });
+            } else {
+                heightChartInstance.data.labels = dataPackage.labels;
+                heightChartInstance.data.datasets[0].data = dataPackage.heightData;
+                heightChartInstance.update();
+            }
+
+            // Setup Growth Rate Derivative Chart
+            if (!rateChartInstance) {
+                const ctxR = document.getElementById('rateChart').getContext('2d');
+                rateChartInstance = new Chart(ctxR, {
+                    type: 'line',
+                    data: {
+                        labels: dataPackage.labels,
+                        datasets: [{
+                            data: dataPackage.rateData,
+                            borderColor: '#10b981',
+                            borderWidth: 2.5,
+                            fill: false,
+                            tension: 0.2
+                        }]
+                    },
+                    options: {
+                        ...sharedChartOptions,
+                        onClick: (e, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const m = dataPackage.labels[index];
+                                const h = dataPackage.heightData[index];
+                                const r = dataPackage.rateData[index];
+                                triggerPointClickReflection(m, h, r);
+                                
+                                // Sync selection marker highlight to adjacent chart
+                                heightChartInstance.setActiveElements([{ datasetIndex: 0, index: index }]);
+                                heightChartInstance.update();
+                            }
+                        }
+                    }
+                });
+            } else {
+                rateChartInstance.data.labels = dataPackage.labels;
+                rateChartInstance.data.datasets[0].data = dataPackage.rateData;
+                rateChartInstance.update();
+            }
+        }
+
+        // Attach Event Listeners to Inputs
+        [sliderL, sliderK, sliderX0].forEach(slider => {
+            slider.addEventListener('input', () => {
+                updateVisualDashboards();
+                // Reset user feedback focus box upon environment metric change
+                fbPlaceholder.classList.remove('hidden');
+                fbContent.classList.add('hidden');
+                feedbackBox.className = "glass-panel p-5 rounded-2xl border border-dashed border-slate-700/60 bg-slate-900/20 transition-all duration-300";
+            });
+        });
+
+        // Initial Boot sequence Execution
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateVisualDashboards();
+        });
+    </script>
+
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</body>
+</html>
